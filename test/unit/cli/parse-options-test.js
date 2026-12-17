@@ -315,5 +315,14 @@ test('parse options', function (group) {
     t.end()
   })
 
+  group.test('missing dbAdapter throws when not using dbUrl or inMemory', function (t) {
+    t.throws(parseOptions.bind(null, {
+      public: 'public',
+      data: 'data'
+    }))
+
+    t.end()
+  })
+
   group.end()
 })
