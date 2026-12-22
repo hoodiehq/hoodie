@@ -67,6 +67,9 @@ function parseOptions (options) {
     config.inMemory = true
     log.info('config', 'Storing all data in memory only')
   } else {
+    if (!options.dbAdapter) {
+      throw new Error('--dbAdapter is required when not using dbUrl or inMemory')
+    }
     PouchDB.plugin(require(options.dbAdapter))
     dbOptions.prefix = path.join(config.paths.data, 'data') + path.sep
     log.info('config', 'Storing all data in ' + dbOptions.prefix + ' using ' + options.dbAdapter)
